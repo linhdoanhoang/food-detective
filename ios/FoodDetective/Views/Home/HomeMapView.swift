@@ -93,8 +93,31 @@ private struct AisleSection: View {
     var body: some View {
         VStack(spacing: 16) {
             AisleHeader(aisle: aisle, progress: app.aisleProgress(aisle))
+            if let intro = aisle.skillIntro {
+                SkillIntroCard(text: intro, tint: Color(hex: aisle.colorHex))
+            }
             LevelPath(aisle: aisle)
         }
+    }
+}
+
+private struct SkillIntroCard: View {
+    let text: String
+    let tint: Color
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 12) {
+            Image(systemName: "book.fill")
+                .font(.body(16))
+                .foregroundStyle(tint)
+            Text(text)
+                .font(.body(13))
+                .foregroundStyle(Theme.inkSoft)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .cardSurface(fill: tint.opacity(0.1), radius: Theme.radiusSm)
     }
 }
 
