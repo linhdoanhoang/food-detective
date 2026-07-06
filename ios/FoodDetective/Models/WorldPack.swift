@@ -17,6 +17,8 @@ nonisolated struct Aisle: Codable, Identifiable, Hashable {
     /// SF Symbol name.
     let symbol: String
     let colorHex: String
+    /// Optional intro copy shown on the home map for this skill aisle.
+    let skillIntro: String?
     /// Ordered label ids that make up this aisle's levels.
     let labelIds: [String]
 }

@@ -64,13 +64,28 @@ nonisolated struct GameLabel: Codable, Identifiable, Hashable {
     /// Boss/Pro tiers hide the traffic-light colours so the player applies
     /// thresholds from memory.
     let hideTrafficLights: Bool?
+    /// One-line mission shown during play, e.g. "Find the sugar traps".
+    let objective: String?
+    /// Takeaway shown on the reveal screen after explanations.
+    let rememberTip: String?
     let claims: [LabelElement]
     let nutrition: [NutritionRow]
     let ingredients: [LabelElement]
 
     enum CodingKeys: String, CodingKey {
         case id, productName, brand, emoji, difficulty, skill, levelCode
-        case servingSize, hideTrafficLights, claims, nutrition, ingredients
+        case servingSize, hideTrafficLights, objective, rememberTip
+        case claims, nutrition, ingredients
+    }
+
+    /// Mission copy for the round header; falls back to a skill-based default.
+    var roundObjective: String {
+        objective ?? "Find every sugar trap on this label"
+    }
+
+    /// Teaching takeaway for the reveal screen.
+    var roundRememberTip: String {
+        rememberTip ?? "Read the panel and ingredients — traps hide in both."
     }
 
     /// Whether to render the traffic-light colours on the panel.

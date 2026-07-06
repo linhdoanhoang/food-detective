@@ -41,6 +41,7 @@ nonisolated enum FoodWorldData {
           "subtitle": "Spot the sweet disguises",
           "symbol": "cube.fill",
           "colorHex": "#F59E0B",
+          "skillIntro": "Sugar hides on the nutrition panel, in ingredient names, and behind healthy-sounding claims. Tap every sugar trap before time runs out.",
           "labelIds": ["s1_fruit_smoothie", "s1_yogurt_tube", "s1_honey_loops", "s1_choco_hoops", "s1_nosugar_flakes"]
         },
         {
@@ -110,18 +111,20 @@ nonisolated enum FoodWorldData {
           "skill": "sugar_sleuth",
           "levelCode": "1.1",
           "servingSize": "250ml",
+          "objective": "Find the sugar traps on this smoothie",
+          "rememberTip": "Even a fruit smoothie can land in the sugar red zone.",
           "claims": [
             {"id": "fs_c1", "text": "PACKED WITH FRUIT", "kind": "claim", "isTrap": false, "trapType": null, "explanation": null},
             {"id": "fs_c2", "text": "No bits", "kind": "claim", "isTrap": false, "trapType": null, "explanation": null}
           ],
           "nutrition": [
-            {"id": "fs_n1", "nutrient": "Sugars", "value": 23, "unit": "g", "trafficLight": "red", "isTrap": true, "trapType": "high_sugar", "explanation": "23g is over 22.5g — even a fruit smoothie can be in the red."},
+            {"id": "fs_n1", "nutrient": "Sugars", "value": 23, "unit": "g", "trafficLight": "red", "isTrap": true, "trapType": "high_sugar", "explanation": "23g per 100g is over 22.5g — that's the red zone, even for a smoothie."},
             {"id": "fs_n2", "nutrient": "Saturates", "value": 0, "unit": "g", "trafficLight": "green", "isTrap": false, "trapType": null, "explanation": null},
             {"id": "fs_n3", "nutrient": "Salt", "value": 0, "unit": "g", "trafficLight": "green", "isTrap": false, "trapType": null, "explanation": null}
           ],
           "ingredients": [
             {"id": "fs_i1", "text": "Apple juice", "kind": "ingredient", "isTrap": false, "trapType": null, "explanation": null},
-            {"id": "fs_i2", "text": "Sugar", "kind": "ingredient", "isTrap": true, "trapType": "hidden_sugar", "explanation": "Added sugar on top of the fruit's own sugar."},
+            {"id": "fs_i2", "text": "Sugar", "kind": "ingredient", "isTrap": true, "trapType": "hidden_sugar", "explanation": "Added sugar on top of the fruit's own natural sugars."},
             {"id": "fs_i3", "text": "Berry puree", "kind": "ingredient", "isTrap": false, "trapType": null, "explanation": null}
           ]
         },
@@ -134,18 +137,20 @@ nonisolated enum FoodWorldData {
           "skill": "sugar_sleuth",
           "levelCode": "1.2",
           "servingSize": "45g",
+          "objective": "Find the sugar in this lunchbox yogurt",
+          "rememberTip": "Kids' yogurt can be a sugar bomb — always check the panel.",
           "claims": [
-            {"id": "yt_c1", "text": "PERFECT FOR LUNCHBOXES", "kind": "claim", "isTrap": true, "trapType": "misleading_claim", "explanation": "Lunchbox-friendly is marketing — it says nothing about the sugar inside."},
+            {"id": "yt_c1", "text": "LOW FAT", "kind": "claim", "isTrap": true, "trapType": "misleading_claim", "explanation": "Low-fat yogurt often has extra sugar added so it still tastes sweet."},
             {"id": "yt_c2", "text": "Made with milk", "kind": "claim", "isTrap": false, "trapType": null, "explanation": null}
           ],
           "nutrition": [
-            {"id": "yt_n1", "nutrient": "Sugars", "value": 26, "unit": "g", "trafficLight": "red", "isTrap": true, "trapType": "high_sugar", "explanation": "26g is over 22.5g — red."},
+            {"id": "yt_n1", "nutrient": "Sugars", "value": 26, "unit": "g", "trafficLight": "red", "isTrap": true, "trapType": "high_sugar", "explanation": "26g per 100g is in the red — more sugar than most people expect in yogurt."},
             {"id": "yt_n2", "nutrient": "Saturates", "value": 1, "unit": "g", "trafficLight": "green", "isTrap": false, "trapType": null, "explanation": null},
             {"id": "yt_n3", "nutrient": "Salt", "value": 0.1, "unit": "g", "trafficLight": "green", "isTrap": false, "trapType": null, "explanation": null}
           ],
           "ingredients": [
             {"id": "yt_i1", "text": "Yogurt", "kind": "ingredient", "isTrap": false, "trapType": null, "explanation": null},
-            {"id": "yt_i2", "text": "Sugar", "kind": "ingredient", "isTrap": true, "trapType": "hidden_sugar", "explanation": "Sugar added to the yogurt for sweetness."}
+            {"id": "yt_i2", "text": "Sugar", "kind": "ingredient", "isTrap": true, "trapType": "hidden_sugar", "explanation": "Plain sugar added to sweeten the yogurt."}
           ]
         },
         {
@@ -153,23 +158,25 @@ nonisolated enum FoodWorldData {
           "productName": "Honey Loops",
           "brand": "SunnyMorn",
           "emoji": "🥣",
-          "difficulty": 1,
+          "difficulty": 2,
           "skill": "sugar_sleuth",
-          "levelCode": "1.1",
+          "levelCode": "1.3",
           "servingSize": "30g",
+          "objective": "Spot sugar hiding behind 'natural' honey marketing",
+          "rememberTip": "Honey is still sugar — brands often list several types to keep each one lower on the label.",
           "claims": [
-            {"id": "hl_c1", "text": "Made with REAL honey", "kind": "claim", "isTrap": true, "trapType": "misleading_claim", "explanation": "A drizzle of honey on the front makes it feel natural, but honey is still sugar."},
+            {"id": "hl_c1", "text": "Made with REAL honey", "kind": "claim", "isTrap": true, "trapType": "misleading_claim", "explanation": "A drizzle of honey on the pack feels natural, but honey is still sugar."},
             {"id": "hl_c2", "text": "Whole grain oats", "kind": "claim", "isTrap": false, "trapType": null, "explanation": null}
           ],
           "nutrition": [
-            {"id": "hl_n1", "nutrient": "Sugars", "value": 28, "unit": "g", "trafficLight": "red", "isTrap": true, "trapType": "high_sugar", "explanation": "28g is over 22.5g, so the sugar number is in the red."},
+            {"id": "hl_n1", "nutrient": "Sugars", "value": 28, "unit": "g", "trafficLight": "red", "isTrap": true, "trapType": "high_sugar", "explanation": "28g per 100g is well over 22.5g — the sugar number is in the red."},
             {"id": "hl_n2", "nutrient": "Saturates", "value": 1, "unit": "g", "trafficLight": "green", "isTrap": false, "trapType": null, "explanation": null},
             {"id": "hl_n3", "nutrient": "Salt", "value": 0.5, "unit": "g", "trafficLight": "amber", "isTrap": false, "trapType": null, "explanation": null}
           ],
           "ingredients": [
-            {"id": "hl_i1", "text": "Sugar", "kind": "ingredient", "isTrap": true, "trapType": "first_ingredient_sugar", "explanation": "Listed first means sugar is the single biggest ingredient."},
+            {"id": "hl_i1", "text": "Sugar", "kind": "ingredient", "isTrap": true, "trapType": "first_ingredient_sugar", "explanation": "Listed first means sugar is the single biggest ingredient by weight."},
             {"id": "hl_i2", "text": "Whole grain oat flour", "kind": "ingredient", "isTrap": false, "trapType": null, "explanation": null},
-            {"id": "hl_i3", "text": "Honey", "kind": "ingredient", "isTrap": true, "trapType": "hidden_sugar", "explanation": "Honey is another sugar — splitting sugars keeps each one lower on the list."}
+            {"id": "hl_i3", "text": "Honey", "kind": "ingredient", "isTrap": false, "trapType": null, "explanation": null}
           ]
         },
         {
@@ -181,6 +188,8 @@ nonisolated enum FoodWorldData {
           "skill": "sugar_sleuth",
           "levelCode": "1.4",
           "servingSize": "30g",
+          "objective": "Find every sugar source in the ingredient list",
+          "rememberTip": "Sugar has many names — read the full ingredient list, not just the front.",
           "claims": [
             {"id": "ch_c1", "text": "SOURCE OF FIBRE", "kind": "claim", "isTrap": false, "trapType": null, "explanation": null},
             {"id": "ch_c2", "text": "No artificial colours", "kind": "claim", "isTrap": false, "trapType": null, "explanation": null}
@@ -207,6 +216,8 @@ nonisolated enum FoodWorldData {
           "skill": "sugar_sleuth",
           "levelCode": "1.5",
           "servingSize": "40g",
+          "objective": "Does 'no added sugar' mean low sugar? Find out.",
+          "rememberTip": "'No added sugar' does not mean low sugar — fruit concentrates and malt still count.",
           "claims": [
             {"id": "nf_c1", "text": "NO ADDED SUGAR", "kind": "claim", "isTrap": true, "trapType": "claim_contradiction", "explanation": "No sugar was added — but the panel still reads high because of fruit and malt sugars."},
             {"id": "nf_c2", "text": "High in fibre", "kind": "claim", "isTrap": false, "trapType": null, "explanation": null}

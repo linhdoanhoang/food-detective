@@ -32,6 +32,10 @@ struct GameView: View {
                     .padding(.horizontal, 18)
                     .padding(.top, 12)
 
+                RoundObjectiveBar(engine: engine)
+                    .padding(.horizontal, 18)
+                    .padding(.top, 10)
+
                 ScrollView(showsIndicators: false) {
                     LabelCardView(engine: engine)
                         .padding(.horizontal, 18)
@@ -126,6 +130,41 @@ private struct TimerBar: View {
                 .monospacedDigit()
                 .frame(width: 30)
         }
+    }
+}
+
+private struct RoundObjectiveBar: View {
+    let engine: RoundEngine
+
+    private var trapsTagged: Int {
+        engine.label.trapIDs.intersection(engine.selected).count
+    }
+
+    private var trapTotal: Int { engine.label.trapCount }
+
+    var body: some View {
+        HStack(spacing: 10) {
+            Image(systemName: "target")
+                .font(.body(14))
+                .foregroundStyle(Theme.amber)
+            Text(engine.label.roundObjective)
+                .font(.body(13))
+                .foregroundStyle(Theme.ink)
+                .lineLimit(2)
+                .minimumScaleFactor(0.85)
+            Spacer(minLength: 8)
+            Text("\(trapsTagged)/\(trapTotal)")
+                .font(.heading(14))
+                .foregroundStyle(trapsTagged > 0 ? Theme.green : Theme.inkSoft)
+                .monospacedDigit()
+                .padding(.horizontal, 10)
+                .padding(.vertical, 5)
+                .background(Capsule().fill(Theme.canvasDeep))
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 10)
+        .cardSurface(fill: Theme.card, radius: Theme.radiusSm)
+        .animation(.spring(response: 0.3, dampingFraction: 0.7), value: trapsTagged)
     }
 }
 

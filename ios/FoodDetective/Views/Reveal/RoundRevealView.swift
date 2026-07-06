@@ -39,6 +39,8 @@ struct RoundRevealView: View {
                                 FalsePositiveRow(element: fp)
                             }
                         }
+
+                        RememberTipCard(tip: result.label.roundRememberTip)
                     }
                     .padding(.horizontal, 18)
                     .padding(.top, 16)
@@ -115,6 +117,44 @@ private struct RevealRow: View {
         .offset(y: shown ? 0 : 20)
         .onAppear {
             withAnimation(.spring(response: 0.4, dampingFraction: 0.8).delay(Double(index) * 0.08)) {
+                shown = true
+            }
+        }
+    }
+}
+
+private struct RememberTipCard: View {
+    let tip: String
+    @State private var shown = false
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 12) {
+            ZStack {
+                Circle()
+                    .fill(Theme.amber.opacity(0.18))
+                    .frame(width: 46, height: 46)
+                Image(systemName: "lightbulb.fill")
+                    .font(.body(18))
+                    .foregroundStyle(Theme.amber)
+            }
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Remember")
+                    .font(.body(11))
+                    .tracking(1)
+                    .foregroundStyle(Theme.amberDeep)
+                Text(tip)
+                    .font(.heading(15))
+                    .foregroundStyle(Theme.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .padding(16)
+        .cardSurface(fill: Theme.amber.opacity(0.12), radius: Theme.radiusMd)
+        .opacity(shown ? 1 : 0)
+        .offset(y: shown ? 0 : 16)
+        .onAppear {
+            let delay = 0.35
+            withAnimation(.spring(response: 0.45, dampingFraction: 0.8).delay(delay)) {
                 shown = true
             }
         }
